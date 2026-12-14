@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trapped in the Snow Globe · Christmas Escape Room</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='28' r='25' fill='%232A3B7A'/%3E%3Cpath d='M12 40 Q32 30 52 40 A25 25 0 0 1 12 40Z' fill='%23F4F7FB'/%3E%3Crect x='11' y='54' width='42' height='8' rx='3' fill='%238A5A2B'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div id="app"><div class="wrap narrow"><p class="center mute">Loading the snow globe…</p></div></div>
+<noscript><p style="padding:2rem;color:#fff">This escape room needs JavaScript to run.</p></noscript>
+<script>
+(function () {
+  var c = document.getElementById('snow'), x = c.getContext('2d');
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var W, H, flakes = [];
+  function size() { W = c.width = innerWidth; H = c.height = innerHeight; }
+  size(); addEventListener('resize', size);
+  for (var i = 0; i < 90; i++) flakes.push({ x: Math.random() * 2000, y: Math.random() * 1200, r: Math.random() * 2.4 + .6, v: Math.random() * .7 + .25, d: Math.random() * 6 });
+  (function tick(t) {
+    x.clearRect(0, 0, W, H); x.fillStyle = 'rgba(255,255,255,.75)';
+    flakes.forEach(function (f) {
+      f.y += f.v; f.x += Math.sin(t / 1800 + f.d) * .25;
+      if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
+      x.beginPath(); x.arc(f.x % W, f.y, f.r, 0, 6.283); x.fill();
+    });
+    requestAnimationFrame(tick);
+  })(0);
+})();
+</script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
