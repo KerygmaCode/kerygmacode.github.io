@@ -1,0 +1,8 @@
+{
+  "rules": {
+    "nsx": {
+      ".read": true,
+      ".write": true
+    }
+  }
+}
