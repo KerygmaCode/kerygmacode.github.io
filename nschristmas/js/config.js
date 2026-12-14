@@ -4,7 +4,7 @@
 // ───────────────────────────────────────────────────────────────
 export const CONFIG = {
   // Organizers type this on the "Organizer sign-in" screen. CHANGE IT.
-  ORGANIZER_PIN: 'snowglobe-9a078a',
+  ORGANIZER_PIN: 'kerygma',
 
   EVENT_TITLE: 'Trapped in the Snow Globe',
 
